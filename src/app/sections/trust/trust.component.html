@@ -1,0 +1,24 @@
+<section class="trust scribble-section" id="trust" aria-labelledby="trust-title">
+  <h2 class="section-heading" id="trust-title">Trust &amp; Credibility</h2>
+  <p class="section-note">partners • grants • advisory board</p>
+  <div class="trust__columns" *ngIf="trust">
+    <article>
+      <h3>Partners</h3>
+      <ul>
+        <li *ngFor="let partner of trust.partners">{{ partner }}</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Advisors</h3>
+      <ul>
+        <li *ngFor="let advisor of trust.advisors">{{ advisor }}</li>
+      </ul>
+    </article>
+    <article>
+      <h3>Recognitions</h3>
+      <ul>
+        <li *ngFor="let badge of trust.recognitions">{{ badge }}</li>
+      </ul>
+    </article>
+  </div>
+</section>

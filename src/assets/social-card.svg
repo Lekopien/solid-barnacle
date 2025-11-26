@@ -1,0 +1,18 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#FFFDF6"/>
+  <rect x="40" y="40" width="1120" height="550" fill="#FFF" stroke="#161513" stroke-width="5" rx="60"/>
+  <rect x="80" y="80" width="1040" height="470" fill="#FFF9E6" stroke="#161513" stroke-width="3" rx="40"/>
+  <text x="110" y="170" font-family="'Cabin Sketch', 'Patrick Hand', cursive" font-size="72" fill="#161513">INNOHEZA • Need-Driven Innovation</text>
+  <text x="110" y="250" font-family="'DM Sans', 'Segoe UI', sans-serif" font-size="40" fill="#161513">
+    Making the world a healthy, gentle space for mothers.
+  </text>
+  <text x="110" y="320" font-family="'DM Sans', 'Segoe UI', sans-serif" font-size="32" fill="#161513">
+    • Uterine suction tamponade kits designed with midwives
+  </text>
+  <text x="110" y="370" font-family="'DM Sans', 'Segoe UI', sans-serif" font-size="32" fill="#161513">
+    • African-led medtech ecosystem • Donate • Partner • Learn
+  </text>
+  <text x="110" y="450" font-family="'Patrick Hand', cursive" font-size="48" fill="#ED7A88">
+    INNOHEZA | www.inhz.org
+  </text>
+</svg>

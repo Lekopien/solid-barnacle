@@ -1,0 +1,91 @@
+<div
+  class="experience-shell"
+  [class.experience-shell--active]="experienceActive"
+>
+  <div class="experience-shell__curtain" *ngIf="showIntroCurtain">
+    <div class="experience-shell__curtain-card">
+      <p class="experience-shell__tag">INNOHEZA experience</p>
+      <h1>Ready to flip through the sticky-note storybook?</h1>
+      <p>Tap start to enter the workshop, hover over sticky notes to peek, and click to flip through each page.</p>
+      <button class="hand-button solid" type="button" (click)="startExperience()">Start the experience</button>
+    </div>
+  </div>
+
+  <div class="slider-shell" aria-label="INNOHEZA sticky-note journey">
+    <section class="slider-shell__slide slider-shell__nav" #navSlide id="nav-slide">
+      <div class="slider-shell__nav-inner">
+        <app-sticky-board
+          [cards]="content.stickyBoard"
+          [socials]="content.socials"
+          verticalText="still brainstorming"
+          (cardSelect)="handleStickySelect($event)"
+        ></app-sticky-board>
+        <div class="slider-shell__nav-hint">
+          <p>Hover for a preview. Click to flip to that page.</p>
+          <button class="hand-button solid" type="button" (click)="goToContentSlide()">
+            Enter the storybook
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="slider-shell__slide slider-shell__content"
+      #mainSlide
+      id="main-slide"
+    >
+      <header class="experience-header">
+        <button class="experience-logo" type="button" (click)="exitExperience()">
+          <span>INNOHEZA</span>
+          <small>exit</small>
+        </button>
+      </header>
+      <div class="book" [class.book--active]="experienceActive">
+        <article class="book__page" id="hero">
+          <app-hero [content]="content.hero"></app-hero>
+        </article>
+        <article class="book__page" id="need">
+          <app-need [items]="content.need"></app-need>
+        </article>
+        <article class="book__page" id="solution">
+          <app-solution [items]="content.solution"></app-solution>
+        </article>
+        <article class="book__page" id="impact">
+          <app-impact [items]="content.impact"></app-impact>
+        </article>
+        <article class="book__page" id="story">
+          <app-story [items]="content.story"></app-story>
+        </article>
+        <article class="book__page" id="how">
+          <app-how-it-works [steps]="content.howItWorks"></app-how-it-works>
+        </article>
+        <article class="book__page" id="trust">
+          <app-trust [trust]="content.trustSignals"></app-trust>
+        </article>
+        <article class="book__page" id="team">
+          <app-team [team]="content.team"></app-team>
+        </article>
+        <article class="book__page" id="roadmap">
+          <app-roadmap [milestones]="content.roadmap"></app-roadmap>
+        </article>
+        <article class="book__page" id="updates">
+          <app-updates [items]="content.updates"></app-updates>
+        </article>
+        <article class="book__page" id="resources">
+          <app-resources [resources]="content.resources"></app-resources>
+        </article>
+        <article class="book__page" id="join">
+          <app-join [join]="content.join"></app-join>
+        </article>
+        <article class="book__page" id="footer">
+          <app-site-footer
+            [socials]="content.socials"
+            [contactEmail]="content.contactEmail"
+            [newsletterCta]="content.newsletterCta"
+            [legalNote]="content.legalNote"
+          ></app-site-footer>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>

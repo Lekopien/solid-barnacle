@@ -1,0 +1,26 @@
+<section class="join scribble-section" id="join" *ngIf="join">
+  <h2 class="section-heading">Join Us</h2>
+  <p class="section-note">partners • investors • donors • collaborators</p>
+  <p class="join__invitation">{{ join.invitation }}</p>
+  <div class="join__layout">
+    <div class="join__details">
+      <p><strong>Target:</strong> {{ join.targetAmount }}</p>
+      <p><strong>Bank:</strong> {{ join.bankNote }}</p>
+    </div>
+    <div class="join__donate">
+      <div class="join__bag">
+        <span>donate</span>
+        <div class="join__thermo"></div>
+      </div>
+      <div class="join__tube"></div>
+    </div>
+  </div>
+  <div class="join__actions">
+    <a class="hand-button solid" [href]="join.donateLink" target="_blank" rel="noreferrer"
+      >Donate</a
+    >
+    <a class="hand-button" [href]="join.partnerLink" target="_blank" rel="noreferrer"
+      >Partner / Invest</a
+    >
+  </div>
+</section>

@@ -1,0 +1,122 @@
+:host {
+  display: block;
+}
+
+.roadmap__journey {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.roadmap__track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem 1rem;
+}
+
+.roadmap__line {
+  position: absolute;
+  height: 6px;
+  left: 1rem;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, var(--berry), var(--accent));
+  border-radius: 999px;
+  opacity: 0.25;
+}
+
+.roadmap__stop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  font-family: var(--hand-font);
+  cursor: pointer;
+  z-index: 2;
+  text-align: center;
+}
+
+.roadmap__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background: #fff;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.roadmap__label {
+  max-width: 140px;
+}
+
+.roadmap__stop--active .roadmap__dot {
+  background: var(--berry);
+  transform: scale(1.2);
+}
+
+.roadmap__detail {
+  border: 2px solid var(--ink);
+  border-radius: 1.2rem;
+  padding: 1.5rem;
+  background: #fff;
+  box-shadow: -8px 10px 0 rgba(0, 0, 0, 0.15);
+}
+
+.roadmap__detail-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.roadmap__detail h3 {
+  margin: 0;
+  font-family: var(--hand-font);
+  font-size: 1.8rem;
+}
+
+.roadmap__progress {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 1rem;
+}
+
+.roadmap__progress span {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.roadmap__progress--active {
+  background: var(--berry);
+}
+
+@media (max-width: 768px) {
+  .roadmap__track {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 0;
+  }
+
+  .roadmap__line {
+    left: 0;
+    right: auto;
+    width: 6px;
+    height: calc(100% - 2rem);
+    top: 1rem;
+    transform: none;
+    background: linear-gradient(180deg, var(--berry), var(--accent));
+  }
+
+  .roadmap__stop {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}

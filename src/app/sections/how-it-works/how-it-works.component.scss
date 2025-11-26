@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.how__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.how__steps article {
+  border: 2px dashed var(--ink);
+  border-radius: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.04);
+}
+
+.how__steps h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--hand-font);
+}

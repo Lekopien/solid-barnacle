@@ -1,0 +1,204 @@
+:host {
+  display: block;
+}
+
+.experience-shell {
+  position: relative;
+  min-height: 100vh;
+  background: var(--canvas);
+  overflow: hidden;
+}
+
+.experience-shell__curtain {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(43, 181, 198, 0.25), rgba(237, 122, 136, 0.35)),
+    var(--canvas);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.experience-shell__curtain-card {
+  max-width: 480px;
+  padding: 2.5rem;
+  border-radius: 1.5rem;
+  border: 3px solid var(--ink);
+  background: #fff;
+  text-align: center;
+  box-shadow: -20px 24px 0 rgba(0, 0, 0, 0.2);
+  animation: popIn 0.8s ease;
+}
+
+.experience-shell__tag {
+  font-family: var(--hand-font);
+  letter-spacing: 0.2em;
+  color: var(--med-blue);
+}
+
+.experience-shell--active .scribble-section {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.experience-shell--active .scribble-section::after {
+  display: none;
+}
+
+.slider-shell {
+  display: flex;
+  overflow-x: auto;
+  height: 100vh;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  background: var(--canvas);
+}
+
+.slider-shell__slide {
+  min-width: 100vw;
+  height: 100%;
+  scroll-snap-align: start;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform 0.6s ease;
+}
+
+.slider-shell__nav {
+  background: radial-gradient(circle at top left, rgba(237, 122, 136, 0.35), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(43, 181, 198, 0.25), transparent 50%),
+    var(--canvas);
+  display: flex;
+  align-items: center;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.slider-shell__nav-inner {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.slider-shell__nav-hint {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: clamp(1rem, 4vw, 2.5rem);
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--hand-font);
+  box-shadow: -6px 8px 0 rgba(0, 0, 0, 0.2);
+  animation: floatHint 2.5s ease-in-out infinite;
+}
+
+.slider-shell__content {
+  background: var(--canvas);
+  display: flex;
+  flex-direction: column;
+}
+
+.experience-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1rem 1.5rem 0;
+}
+
+.experience-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  background: rgba(255, 255, 255, 0.9);
+  font-family: var(--hand-font);
+  cursor: pointer;
+  box-shadow: -4px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.book {
+  flex: 1;
+  padding: clamp(1rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  perspective: 1200px;
+}
+
+.book__page {
+  scroll-snap-align: start;
+  transform-origin: left center;
+  animation: pageFlip 0.8s ease;
+}
+
+.book--active .book__page {
+  background: transparent;
+}
+
+.experience-shell--active .book__page:nth-child(even) {
+  transform: rotateY(-1deg);
+}
+
+.experience-shell--active .book__page:nth-child(odd) {
+  transform: rotateY(1deg);
+}
+
+@keyframes floatHint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pageFlip {
+  from {
+    opacity: 0;
+    transform: rotateY(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .slider-shell {
+    scroll-snap-type: none;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .slider-shell__slide {
+    min-width: 100%;
+    height: auto;
+  }
+
+  .book {
+    height: auto;
+  }
+
+  .experience-header {
+    justify-content: center;
+  }
+}

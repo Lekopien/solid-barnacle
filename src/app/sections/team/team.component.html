@@ -1,0 +1,52 @@
+<section class="team scribble-section" id="team" aria-labelledby="team-title">
+  <h2 class="section-heading" id="team-title">The Team</h2>
+  <p class="section-note">puzzle pieces that click</p>
+  <div class="team__grid" *ngIf="team?.length">
+    <button
+      class="team-card"
+      type="button"
+      *ngFor="let member of team; let index = index; trackBy: trackByName"
+      (click)="openMember(index)"
+    >
+      <div
+        class="team-card__photo"
+        [style.backgroundImage]="'url(' + member.photo + ')'"
+        [attr.aria-label]="member.name + ' photo placeholder'"
+      ></div>
+      <div class="team-card__text">
+        <h3>{{ member.name }}</h3>
+        <p class="team__role">{{ member.role }}</p>
+        <p>{{ member.funNote }}</p>
+      </div>
+    </button>
+  </div>
+
+  <div class="team-panel" [class.team-panel--open]="isPanelOpen">
+    <div class="team-panel__backdrop" (click)="closePanel()" aria-hidden="true"></div>
+    <div class="team-panel__body" *ngIf="activeMember as member">
+      <button class="team-panel__close" type="button" (click)="closePanel()" aria-label="Close team details">
+        ×
+      </button>
+      <div
+        class="team-panel__image"
+        [style.backgroundImage]="'url(' + member.photo + ')'"
+        role="img"
+        [attr.aria-label]="member.name + ' portrait placeholder'"
+      ></div>
+      <div class="team-panel__info">
+        <h3>{{ member.name }}</h3>
+        <p class="team-panel__role">{{ member.role }}</p>
+        <p class="team-panel__bio">{{ member.bio }}</p>
+        <ul class="team-panel__socials">
+          <li *ngFor="let social of member.socials">
+            <a [href]="social.url" target="_blank" rel="noreferrer">{{ social.label }}</a>
+          </li>
+        </ul>
+      </div>
+      <div class="team-panel__controls">
+        <button class="hand-button" type="button" (click)="next(-1)">Prev piece</button>
+        <button class="hand-button solid" type="button" (click)="next(1)">Next piece</button>
+      </div>
+    </div>
+  </div>
+</section>

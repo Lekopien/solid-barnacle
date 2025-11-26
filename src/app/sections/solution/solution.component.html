@@ -1,0 +1,22 @@
+<section class="solution scribble-section" id="solution" aria-labelledby="solution-title">
+  <div class="solution__layout">
+    <div>
+      <h2 class="section-heading" id="solution-title">{{ heading }}</h2>
+      <p class="section-note">{{ note }}</p>
+      <div class="solution__cards">
+        <article *ngFor="let item of items">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.body }}</p>
+        </article>
+      </div>
+    </div>
+    <div class="solution__sketch" aria-hidden="true">
+      <div class="solution__balloon">
+        <span>uterus</span>
+      </div>
+      <div class="solution__straw">
+        <span>straw</span>
+      </div>
+    </div>
+  </div>
+</section>

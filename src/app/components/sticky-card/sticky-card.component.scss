@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+.sticky-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 6rem;
+  padding: 1.25rem 1rem 1.5rem;
+  background: var(--note-paper, #fdf0c4);
+  border: 2px solid var(--ink, #111);
+  border-radius: 0.5rem 0.5rem 1.5rem 0.5rem;
+  box-shadow: -6px 8px 0 rgba(0, 0, 0, 0.2);
+  color: var(--ink, #111);
+  font-family: var(--hand-font);
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  border: none;
+  outline: none;
+  transform-origin: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -0.4rem;
+    width: 1.4rem;
+    height: 0.55rem;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--ink, #111);
+    border-radius: 0.2rem;
+  }
+
+  &::before {
+    left: 0.8rem;
+    transform: rotate(-6deg);
+  }
+
+  &::after {
+    right: 0.8rem;
+    transform: rotate(7deg);
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-8px) scale(1.04);
+    box-shadow: -18px 14px 0 rgba(0, 0, 0, 0.3);
+    filter: drop-shadow(0 12px 15px rgba(0, 0, 0, 0.15));
+  }
+
+  &.size-sm {
+    min-height: 4.5rem;
+    font-size: 0.9rem;
+  }
+
+  &.size-md {
+    font-size: 1rem;
+  }
+
+  &.size-lg {
+    min-height: 8rem;
+    font-size: 1.1rem;
+  }
+
+  &.left {
+    transform: rotate(-2.5deg);
+  }
+
+  &.right {
+    transform: rotate(2.5deg);
+  }
+}
+
+.sticky-card__label {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.sticky-card__caption {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}

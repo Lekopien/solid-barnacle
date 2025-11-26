@@ -1,0 +1,33 @@
+<section class="roadmap scribble-section" id="roadmap" aria-labelledby="roadmap-title">
+  <h2 class="section-heading" id="roadmap-title">Roadmap</h2>
+  <p class="section-note">tap each pit-stop to follow the journey</p>
+
+  <div class="roadmap__journey" *ngIf="milestones?.length">
+    <div class="roadmap__track">
+      <button
+        class="roadmap__stop"
+        type="button"
+        *ngFor="let milestone of milestones; let i = index; trackBy: trackByLabel"
+        [ngClass]="{ 'roadmap__stop--active': i === activeIndex }"
+        (mouseenter)="setActive(i)"
+        (focus)="setActive(i)"
+        (click)="setActive(i)"
+      >
+        <span class="roadmap__dot"></span>
+        <span class="roadmap__label">{{ milestone.label }}</span>
+      </button>
+      <div class="roadmap__line"></div>
+    </div>
+
+    <div class="roadmap__detail" *ngIf="activeMilestone as milestone">
+      <div class="roadmap__detail-header">
+        <span class="pill">{{ milestone.timeline }}</span>
+        <h3>{{ milestone.label }}</h3>
+      </div>
+      <p>{{ milestone.detail }}</p>
+      <div class="roadmap__progress">
+        <span *ngFor="let _ of milestones; let idx = index" [class.roadmap__progress--active]="idx <= activeIndex"></span>
+      </div>
+    </div>
+  </div>
+</section>

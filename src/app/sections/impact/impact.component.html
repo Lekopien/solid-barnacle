@@ -1,0 +1,13 @@
+<section class="impact scribble-section" id="impact" aria-labelledby="impact-title">
+  <h2 class="section-heading" id="impact-title">{{ heading }}</h2>
+  <p class="section-note">{{ note }}</p>
+  <ul class="impact__list">
+    <li *ngFor="let item of items">
+      <span class="impact__icon">➜</span>
+      <div>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.body }}</p>
+      </div>
+    </li>
+  </ul>
+</section>

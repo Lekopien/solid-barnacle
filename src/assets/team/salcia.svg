@@ -1,0 +1,6 @@
+<svg width="300" height="360" viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="360" rx="32" fill="#FFFFFF" stroke="#161513" stroke-width="4" />
+  <text x="150" y="140" text-anchor="middle" font-family="'Cabin Sketch', 'Patrick Hand', cursive" font-size="64" fill="#161513">S</text>
+  <text x="150" y="200" text-anchor="middle" font-family="'DM Sans', sans-serif" font-size="18" fill="#161513">Add Salcia photo</text>
+  <path d="M70 250 L150 300 L230 250" stroke="#161513" stroke-width="4" fill="transparent" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Cabin+Sketch:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap');
+
+:root {
+  --canvas: #fffdf6;
+  --ink: #161513;
+  --accent: #f5c26b;
+  --accent-dark: #d88d3c;
+  --berry: #ed7a88;
+  --med-blue: #2bb5c6;
+  --hand-font: 'Patrick Hand', 'Cabin Sketch', cursive;
+  --body-font: 'DM Sans', 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body-font);
+  background: var(--canvas);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--berry);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(1rem, 5vw, 3rem);
+}
+
+section {
+  margin-block: clamp(2rem, 5vw, 4rem);
+}
+
+.scribble-section {
+  border: 3px solid var(--ink);
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  position: relative;
+  background: #fffdf9;
+  box-shadow: -12px 14px 0 rgba(0, 0, 0, 0.2);
+  animation: floatIn 0.8s ease both;
+}
+
+.scribble-section::after {
+  content: '';
+  position: absolute;
+  inset: 1rem;
+  border: 1px dashed rgba(0, 0, 0, 0.15);
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+.section-heading {
+  font-family: 'Cabin Sketch', var(--hand-font);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.section-note {
+  font-family: var(--hand-font);
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.hand-button {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.65rem 1.5rem;
+  font-family: var(--hand-font);
+  font-size: 1rem;
+  text-transform: lowercase;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: -4px 4px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease;
+}
+
+.hand-button.solid {
+  background: var(--berry);
+  color: white;
+}
+
+.hand-button:hover {
+  transform: translate(-2px, -2px);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  border: 1px dashed var(--ink);
+  font-family: var(--hand-font);
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scribble-section,
+  .hand-button,
+  .sticky-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .slider-shell {
+    scroll-behavior: auto;
+  }
+}

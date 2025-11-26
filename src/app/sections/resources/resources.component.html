@@ -1,0 +1,49 @@
+<section class="resources scribble-section" id="resources" *ngIf="resources">
+  <h2 class="section-heading">Resources &amp; Community</h2>
+  <p class="section-note">research • guidelines • stories • live data</p>
+  <div class="resources__grid">
+    <article>
+      <h3>Research Library</h3>
+      <ul>
+        <li *ngFor="let resource of resources.researchLibrary">
+          <a [href]="resource.href" target="_blank" rel="noreferrer">
+            <span class="pill">{{ resource.tag }}</span>
+            <strong>{{ resource.title }}</strong>
+          </a>
+          <p>{{ resource.description }}</p>
+        </li>
+      </ul>
+    </article>
+    <article>
+      <h3>Guideline Shelf</h3>
+      <ul>
+        <li *ngFor="let guide of resources.guidelineShelf">
+          <a [href]="guide.href" target="_blank" rel="noreferrer">
+            <span class="pill">{{ guide.tag }}</span>
+            <strong>{{ guide.title }}</strong>
+          </a>
+          <p>{{ guide.description }}</p>
+        </li>
+      </ul>
+    </article>
+    <article>
+      <h3>Community Corner</h3>
+      <ul>
+        <li *ngFor="let story of resources.communityCorner">
+          <span class="pill">{{ story.tag }}</span>
+          <strong>{{ story.title }}</strong>
+          <p>{{ story.description }}</p>
+        </li>
+      </ul>
+    </article>
+  </div>
+  <div class="resources__map" *ngIf="resources.mapEmbedUrl">
+    <h4>Live Maternal Mortality Map</h4>
+    <iframe
+      [src]="resources.mapEmbedUrl"
+      title="Maternal Mortality Map"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+    ></iframe>
+  </div>
+</section>

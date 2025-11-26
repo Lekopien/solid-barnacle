@@ -1,0 +1,18 @@
+<footer class="footer scribble-section" id="footer">
+  <div class="footer__columns">
+    <div>
+      <h3>Say hello</h3>
+      <a [href]="'mailto:' + contactEmail">{{ contactEmail }}</a>
+      <p>{{ newsletterCta }}</p>
+    </div>
+    <div>
+      <h3>Social</h3>
+      <ul>
+        <li *ngFor="let link of socials">
+          <a [href]="link.href" target="_blank" rel="noreferrer">{{ link.label }}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <p class="footer__legal">{{ legalNote }}</p>
+</footer>

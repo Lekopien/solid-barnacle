@@ -1,0 +1,10 @@
+<section class="updates scribble-section" id="updates" aria-labelledby="updates-title">
+  <h2 class="section-heading" id="updates-title">{{ heading }}</h2>
+  <p class="section-note">{{ note }}</p>
+  <div class="updates__stack">
+    <article *ngFor="let item of items">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.body }}</p>
+    </article>
+  </div>
+</section>

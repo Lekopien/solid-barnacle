@@ -1,0 +1,34 @@
+<section class="hero scribble-section" id="hero" aria-labelledby="hero-title">
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="hero__subtitle">{{ content.subtitle }}</p>
+      <h1 class="hero__title" id="hero-title">{{ content.title }}</h1>
+      <p class="hero__description">{{ content.description }}</p>
+
+      <div class="hero__ctas">
+        <a
+          *ngFor="let cta of content.callToActions"
+          class="hand-button"
+          [ngClass]="cta.variant"
+          [href]="cta.href"
+          >{{ cta.label }}</a
+        >
+      </div>
+    </div>
+
+    <div class="hero__metrics">
+      <p class="hero__scribble">{{ scribble }}</p>
+      <p class="hero__mission">{{ content.missionNote }}</p>
+      <ul>
+        <li *ngFor="let metric of content.metrics">
+          <span class="hero__metric-value">{{ metric.value }}</span>
+          <span class="hero__metric-label">{{ metric.label }}</span>
+        </li>
+      </ul>
+      <div class="hero__doodle">
+        <span>✋🏾🤍</span>
+        <p>need ➜ idea ➜ prototype ➜ love</p>
+      </div>
+    </div>
+  </div>
+</section>

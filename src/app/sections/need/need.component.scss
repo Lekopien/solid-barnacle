@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+.need__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.need__card {
+  background: #fff9e6;
+  border: 2px solid var(--ink);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: -6px 8px 0 rgba(0, 0, 0, 0.15);
+}
+
+.need__card h3 {
+  margin-top: 0;
+  font-family: var(--hand-font);
+  font-size: 1.4rem;
+}

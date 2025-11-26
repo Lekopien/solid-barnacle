@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.story__timeline {
+  position: relative;
+  margin-left: 1.5rem;
+  padding-left: 1.5rem;
+  border-left: 2px dashed var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.story__timeline article {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.story__dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--berry);
+  border: 2px solid var(--ink);
+  margin-top: 0.4rem;
+}
+
+.story__timeline h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--hand-font);
+}

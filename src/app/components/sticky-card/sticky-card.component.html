@@ -1,0 +1,10 @@
+<button
+  type="button"
+  class="sticky-card"
+  [ngClass]="['size-' + size, tilt]"
+  (click)="handleClick($event)"
+  [attr.aria-label]="label"
+>
+  <span class="sticky-card__label">{{ label }}</span>
+  <span class="sticky-card__caption" *ngIf="caption">{{ caption }}</span>
+</button>

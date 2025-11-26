@@ -1,0 +1,21 @@
+<section class="sticky-board" aria-label="Sticky navigation board" id="board">
+  <div class="sticky-board__edge">
+    <p class="sticky-board__vertical">{{ verticalText }}</p>
+    <ul class="sticky-board__socials">
+      <li *ngFor="let link of socials">
+        <a [href]="link.href" target="_blank" rel="noreferrer">{{ link.label }}</a>
+      </li>
+    </ul>
+  </div>
+  <div class="sticky-board__grid">
+    <app-sticky-card
+      *ngFor="let card of decoratedCards; trackBy: trackByLabel"
+      [label]="card.label"
+      [caption]="card.caption ?? ''"
+      [targetId]="card.targetId"
+      [tilt]="card.tilt"
+      [size]="card.size"
+      (cardSelected)="onCardSelect($event)"
+    ></app-sticky-card>
+  </div>
+</section>

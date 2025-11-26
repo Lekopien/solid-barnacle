@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+
+.join__invitation {
+  font-size: 1.1rem;
+}
+
+.join__layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+}
+
+.join__details {
+  flex: 1;
+  border: 2px dashed var(--ink);
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  font-family: var(--hand-font);
+  font-size: 1.2rem;
+}
+
+.join__donate {
+  position: relative;
+  width: 200px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.join__bag {
+  width: 150px;
+  height: 160px;
+  border: 3px solid var(--ink);
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--hand-font);
+  font-size: 1.4rem;
+  background: linear-gradient(#fff 40%, var(--berry) 60%);
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.join__thermo {
+  width: 30px;
+  height: 70px;
+  margin-top: 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 15px;
+  background: linear-gradient(180deg, var(--berry) 60%, transparent 0);
+}
+
+.join__tube {
+  width: 12px;
+  height: 80px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  margin-top: 0.5rem;
+}
+
+.join__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

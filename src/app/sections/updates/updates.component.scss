@@ -1,0 +1,31 @@
+:host {
+  display: block;
+}
+
+.updates__stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.updates__stack article {
+  border: 2px dashed var(--ink);
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #fff;
+  transform: rotate(calc(var(--tilt, 2) * 1deg));
+  box-shadow: -6px 8px 0 rgba(0, 0, 0, 0.15);
+}
+
+.updates__stack article:nth-child(odd) {
+  --tilt: -2;
+}
+
+.updates__stack article:nth-child(even) {
+  --tilt: 2;
+}
+
+.updates__stack h3 {
+  margin: 0 0 0.4rem;
+  font-family: var(--hand-font);
+}
